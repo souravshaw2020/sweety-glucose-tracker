@@ -13,10 +13,7 @@ const adapter = new PrismaPg({
 
 const prisma = new PrismaClient({
   adapter,
-  log:
-    process.env.NODE_ENV === "development"
-      ? ["warn", "error"]
-      : ["error"],
+  log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
 });
 
 export const connectDatabase = async () => {
