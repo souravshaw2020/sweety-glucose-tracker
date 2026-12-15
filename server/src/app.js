@@ -6,6 +6,7 @@ import helmet from "helmet";
 import cookieParser from "cookie-parser";
 
 import authRoutes from "./routes/auth.routes.js";
+import readingRoutes from "./routes/reading.routes.js";
 
 import { notFound, errorHandler } from "./middleware/error.middleware.js";
 
@@ -56,7 +57,7 @@ app.use("/api", (req, res, next) => {
       });
     }
 
-    if (!req.is("application/json")) {
+    if (req.method !== "DELETE" && !req.is("application/json")) {
       return res.status(415).json({
         success: false,
         message: "Content-Type must be application/json.",
@@ -86,6 +87,9 @@ app.get("/api/health", (req, res) => {
 
 // Authentication routes
 app.use("/api/auth", authRoutes);
+
+// Reading routes
+app.use("/api/readings", readingRoutes);
 
 // Error handling
 app.use(notFound);
