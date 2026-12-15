@@ -5,6 +5,8 @@ import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 
+import authRoutes from "./routes/auth.routes.js";
+
 import { notFound, errorHandler } from "./middleware/error.middleware.js";
 
 const app = express();
@@ -33,6 +35,38 @@ app.use(
 // Cookie parser
 app.use(cookieParser());
 
+// Prevent caching private API responses
+app.use("/api", (req, res, next) => {
+  res.setHeader("Cache-Control", "no-store");
+
+  next();
+});
+
+// Require JSON for state-changing API requests
+app.use("/api", (req, res, next) => {
+  const writeMethods = ["POST", "PUT", "PATCH", "DELETE"];
+
+  if (writeMethods.includes(req.method)) {
+    const origin = req.get("Origin");
+
+    if (origin && origin !== process.env.CLIENT_URL) {
+      return res.status(403).json({
+        success: false,
+        message: "Request origin is not allowed.",
+      });
+    }
+
+    if (!req.is("application/json")) {
+      return res.status(415).json({
+        success: false,
+        message: "Content-Type must be application/json.",
+      });
+    }
+  }
+
+  next();
+});
+
 // Home route
 app.get("/", (req, res) => {
   res.status(200).json({
@@ -49,6 +83,9 @@ app.get("/api/health", (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+// Authentication routes
+app.use("/api/auth", authRoutes);
 
 // Error handling
 app.use(notFound);
