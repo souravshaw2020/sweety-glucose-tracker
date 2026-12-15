@@ -7,6 +7,7 @@ import cookieParser from "cookie-parser";
 
 import authRoutes from "./routes/auth.routes.js";
 import readingRoutes from "./routes/reading.routes.js";
+import reportRoutes from "./routes/report.routes.js";
 
 import { notFound, errorHandler } from "./middleware/error.middleware.js";
 
@@ -90,6 +91,9 @@ app.use("/api/auth", authRoutes);
 
 // Reading routes
 app.use("/api/readings", readingRoutes);
+
+// Report routes
+app.use("/api/reports", reportRoutes);
 
 // Error handling
 app.use(notFound);
