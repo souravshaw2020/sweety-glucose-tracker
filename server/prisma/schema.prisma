@@ -43,6 +43,5 @@ model Reading {
 
   @@unique([userId, date, slot])
   @@index([userId, date])
-
   @@map("readings")
 }
