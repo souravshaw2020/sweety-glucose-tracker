@@ -1,17 +1,30 @@
+import { useSearchParams } from "react-router-dom";
+
 import { useEffect, useState } from "react";
 
 import { getSummaryReport } from "../api/reportApi";
 
 import { getReadings } from "../api/readingApi";
 
-import { getTodayDate } from "../utils/dateUtils";
+import { getTodayDate, isValidDate } from "../utils/dateUtils";
 
 import { DEFAULT_PAGE_SIZE } from "../utils/constants";
 
 import getErrorMessage from "../utils/getErrorMessage";
 
 const useDashboard = () => {
-  const [selectedDate, setSelectedDate] = useState(getTodayDate);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const dateFromUrl = searchParams.get("date");
+
+  const selectedDate =
+    isValidDate(dateFromUrl) && dateFromUrl <= getTodayDate()
+      ? dateFromUrl
+      : getTodayDate();
+
+  const setSelectedDate = (date) => {
+    setSearchParams({ date }, { replace: true });
+  };
 
   const [page, setPage] = useState(1);
 

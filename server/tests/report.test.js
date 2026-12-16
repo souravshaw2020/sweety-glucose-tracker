@@ -368,4 +368,88 @@ describe("Reports API", () => {
 
     expect(deletedReport.body.data.count).toBe(0);
   });
+
+  test("should return month-to-date glucose trend", async () => {
+    const response = await agentOne
+      .get(`/api/reports/trend?date=${selectedDate}&period=mtd`)
+      .expect(200);
+
+    const report = response.body.data;
+
+    expect(report.period).toBe("mtd");
+
+    expect(report.startDate).toBe("2025-10-01");
+
+    expect(report.endDate).toBe("2025-10-15");
+
+    expect(report.trend).toHaveLength(3);
+
+    expect(report.trend[0].date).toBe("2025-10-01");
+
+    expect(report.trend[2].average).toBe(122.5);
+  });
+
+  test("should return previous month glucose trend", async () => {
+    const response = await agentOne
+      .get(`/api/reports/trend?date=${selectedDate}&period=monthly`)
+      .expect(200);
+
+    const report = response.body.data;
+
+    expect(report.startDate).toBe("2025-09-01");
+
+    expect(report.endDate).toBe("2025-09-30");
+
+    expect(report.trend).toHaveLength(3);
+  });
+
+  test("should calculate daily trend statistics", async () => {
+    const response = await agentOne
+      .get(`/api/reports/trend?date=${selectedDate}&period=mtd`)
+      .expect(200);
+
+    const selectedDay = response.body.data.trend.find(
+      (item) => item.date === selectedDate,
+    );
+
+    expect(selectedDay.highest).toBe(140);
+
+    expect(selectedDay.lowest).toBe(95);
+
+    expect(selectedDay.average).toBe(122.5);
+
+    expect(selectedDay.count).toBe(4);
+  });
+
+  test("should reject invalid trend periods", async () => {
+    await agentOne
+      .get(`/api/reports/trend?date=${selectedDate}&period=invalid`)
+      .expect(400);
+  });
+
+  test("should isolate glucose trends between users", async () => {
+    const response = await agentTwo
+      .get(`/api/reports/trend?date=${selectedDate}&period=mtd`)
+      .expect(200);
+
+    expect(response.body.data.trend).toEqual([]);
+
+    expect(response.body.data.hasReadings).toBe(false);
+  });
+
+  test("should reject unauthenticated trend requests", async () => {
+    await request(app).get("/api/reports/trend").expect(401);
+  });
+
+  test("should exclude dates after selected date", async () => {
+    const response = await agentOne
+      .get(`/api/reports/trend?date=${selectedDate}&period=mtd`)
+      .expect(200);
+
+    const futureReading = response.body.data.trend.find(
+      (item) => item.date === "2025-10-20",
+    );
+
+    expect(futureReading).toBeUndefined();
+  });
 });
