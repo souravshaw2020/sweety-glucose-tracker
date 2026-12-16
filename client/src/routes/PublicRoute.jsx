@@ -14,10 +14,15 @@ const PublicRoute = () => {
   }
 
   if (isAuthenticated) {
-    const previousPath = location.state?.from?.pathname;
+    const previousLocation = location.state?.from;
 
-    const destination = previousPath?.startsWith("/dashboard")
-      ? previousPath
+    const allowedPaths = ["/dashboard", "/reports"];
+
+    const destination = allowedPaths.includes(previousLocation?.pathname)
+      ? {
+          pathname: previousLocation.pathname,
+          search: previousLocation.search,
+        }
       : "/dashboard";
 
     return <Navigate to={destination} replace />;
