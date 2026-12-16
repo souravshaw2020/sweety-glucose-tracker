@@ -6,6 +6,8 @@ import Register from "./pages/Register";
 
 import Dashboard from "./pages/Dashboard";
 
+import Reports from "./pages/Reports";
+
 import NotFound from "./pages/NotFound";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
@@ -28,9 +30,11 @@ const App = () => {
       {/* Protected routes */}
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<Dashboard />} />
+
+        <Route path="/reports" element={<Reports />} />
       </Route>
 
-      {/* Unknown routes */}
+      {/* Page not found */}
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
