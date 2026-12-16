@@ -18,7 +18,7 @@
     "db:studio": "npm --prefix server run db:studio",
     "db:validate": "npm --prefix server run db:validate",
     "db:setup": "npm run db:generate && npm run db:deploy && npm run seed",
-    "test": "npm --prefix server test",
+    "test": "npm run test:backend && npm run test:frontend",
     "test:backend": "npm --prefix server test",
     "lint": "npm --prefix client run lint",
     "docker:up": "docker compose up --build -d",
@@ -26,7 +26,12 @@
     "docker:logs": "docker compose logs -f",
     "docker:seed": "docker compose run --rm seed",
     "docker:status": "docker compose ps -a",
-    "docker:setup": "npm run docker:up && npm run docker:seed"
+    "docker:setup": "npm run docker:up && npm run docker:seed",
+    "test:frontend": "npm --prefix client test",
+    "coverage:frontend": "npm --prefix client run test:coverage",
+    "coverage:backend": "npm --prefix server run test:coverage",
+    "coverage": "npm run coverage:backend && npm run coverage:frontend",
+    "check": "npm run lint && npm test && npm run build"
   },
   "repository": {
     "type": "git",
