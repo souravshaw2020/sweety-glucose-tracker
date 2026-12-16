@@ -39,3 +39,17 @@ export const getSummaryReport = async (date, signal) => {
 
   return response.data;
 };
+
+// Glucose trend for charts
+export const getGlucoseTrend = async (date, period, signal) => {
+  const response = await api.get("/reports/trend", {
+    params: {
+      date,
+      period,
+    },
+
+    signal,
+  });
+
+  return response.data;
+};
