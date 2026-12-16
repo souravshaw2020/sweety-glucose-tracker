@@ -1,3 +1,5 @@
+import prisma from "./config/database.js";
+
 import "dotenv/config";
 
 import express from "express";
@@ -78,12 +80,30 @@ app.get("/", (req, res) => {
 });
 
 // Health check
-app.get("/api/health", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Sweety API is running.",
-    timestamp: new Date().toISOString(),
-  });
+app.get("/api/health", async (req, res) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+
+    return res.status(200).json({
+      success: true,
+
+      message: "Sweety API is healthy.",
+
+      database: "connected",
+
+      timestamp: new Date().toISOString(),
+    });
+  } catch {
+    return res.status(503).json({
+      success: false,
+
+      message: "Database is unavailable.",
+
+      database: "disconnected",
+
+      timestamp: new Date().toISOString(),
+    });
+  }
 });
 
 // Authentication routes

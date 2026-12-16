@@ -21,9 +21,12 @@
     "test": "npm --prefix server test",
     "test:backend": "npm --prefix server test",
     "lint": "npm --prefix client run lint",
-    "docker:up": "docker compose up --build",
+    "docker:up": "docker compose up --build -d",
     "docker:down": "docker compose down",
-    "docker:logs": "docker compose logs -f"
+    "docker:logs": "docker compose logs -f",
+    "docker:seed": "docker compose run --rm seed",
+    "docker:status": "docker compose ps -a",
+    "docker:setup": "npm run docker:up && npm run docker:seed"
   },
   "repository": {
     "type": "git",
