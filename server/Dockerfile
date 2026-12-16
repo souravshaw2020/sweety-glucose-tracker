@@ -18,7 +18,7 @@ COPY . .
 # Generate Prisma Client
 # This placeholder is used only during client generation
 RUN DATABASE_URL="postgresql://build:build@localhost:5432/build" \
-    npx prisma generate
+    npm run db:generate
 
 # Runtime image
 FROM node:24-bookworm-slim
