@@ -5,32 +5,48 @@ import {
   fetchMonthToDateReport,
   fetchMonthlyReport,
   fetchSummaryReport,
+  fetchGlucoseTrend,
 } from "../controllers/report.controller.js";
 
 import { protect } from "../middleware/auth.middleware.js";
 
 import validate from "../middleware/validate.middleware.js";
 
-import { reportQuerySchema } from "../validators/report.validator.js";
+import {
+  reportQuerySchema,
+  trendQuerySchema,
+} from "../validators/report.validator.js";
 
 const router = express.Router();
 
 // Protect all report endpoints
 router.use(protect);
 
-// Validate report query parameters
-router.use(validate(reportQuerySchema, "query"));
-
 // Daily report
-router.get("/daily", fetchDailyReport);
+router.get("/daily", validate(reportQuerySchema, "query"), fetchDailyReport);
 
 // Month-to-date report
-router.get("/mtd", fetchMonthToDateReport);
+router.get(
+  "/mtd",
+  validate(reportQuerySchema, "query"),
+  fetchMonthToDateReport,
+);
 
 // Previous month report
-router.get("/monthly", fetchMonthlyReport);
+router.get(
+  "/monthly",
+  validate(reportQuerySchema, "query"),
+  fetchMonthlyReport,
+);
 
-// Combined dashboard report
-router.get("/summary", fetchSummaryReport);
+// Combined report
+router.get(
+  "/summary",
+  validate(reportQuerySchema, "query"),
+  fetchSummaryReport,
+);
+
+// Glucose chart data
+router.get("/trend", validate(trendQuerySchema, "query"), fetchGlucoseTrend);
 
 export default router;
