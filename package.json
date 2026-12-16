@@ -1,0 +1,41 @@
+{
+  "name": "sweety-glucose-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sweety is a full-stack web application that helps users\r record and monitor their daily blood glucose readings.",
+  "author": "Sourav Shaw",
+  "scripts": {
+    "install:all": "npm --prefix server ci && npm --prefix client ci",
+    "dev": "concurrently -k -n SERVER,CLIENT -c blue,green \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix server run db:generate && npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "seed": "npm --prefix server run seed",
+    "db:generate": "npm --prefix server run db:generate",
+    "db:migrate": "npm --prefix server run db:migrate",
+    "db:deploy": "npm --prefix server run db:deploy",
+    "db:studio": "npm --prefix server run db:studio",
+    "db:validate": "npm --prefix server run db:validate",
+    "db:setup": "npm run db:generate && npm run db:deploy && npm run seed",
+    "test": "npm --prefix server test",
+    "test:backend": "npm --prefix server test",
+    "lint": "npm --prefix client run lint",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/souravshaw2020/sweety-glucose-tracker.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/souravshaw2020/sweety-glucose-tracker/issues"
+  },
+  "homepage": "https://github.com/souravshaw2020/sweety-glucose-tracker#readme",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
