@@ -93,3 +93,61 @@
     bg-white p-6 shadow-sm;
   }
 }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  button,
+  input,
+  select {
+    transition-property:
+      color, background-color, border-color, box-shadow, opacity;
+
+    transition-duration: 180ms;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid #5eead4;
+    outline-offset: 3px;
+  }
+
+  input[type="date"] {
+    color-scheme: light;
+  }
+
+  dialog::backdrop {
+    background-color: rgb(15 23 42 / 45%);
+  }
+
+  ::selection {
+    background-color: #99f6e4;
+    color: #134e4a;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1rem;
+  }
+
+  input,
+  select {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
