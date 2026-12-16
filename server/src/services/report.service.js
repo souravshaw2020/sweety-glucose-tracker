@@ -221,3 +221,70 @@ export const getSummaryReport = async (userId, selectedDate) => {
     },
   );
 };
+
+// GLUCOSE TREND REPORT
+export const getGlucoseTrend = async (userId, selectedDate, period) => {
+  const { startDate, endDate } =
+    period === "monthly"
+      ? getPreviousMonthRange(selectedDate)
+      : getMonthToDateRange(selectedDate);
+
+  const readings = await prisma.reading.groupBy({
+    by: ["date"],
+
+    where: {
+      userId,
+
+      date: {
+        gte: startDate,
+        lte: endDate,
+      },
+    },
+
+    _max: {
+      value: true,
+    },
+
+    _min: {
+      value: true,
+    },
+
+    _sum: {
+      value: true,
+    },
+
+    _count: {
+      _all: true,
+    },
+
+    orderBy: {
+      date: "asc",
+    },
+  });
+
+  const trend = readings.map((reading) => ({
+    date: formatDatabaseDate(reading.date),
+
+    highest: reading._max.value,
+
+    lowest: reading._min.value,
+
+    average: calculateAverage(reading._sum.value, reading._count._all),
+
+    count: reading._count._all,
+  }));
+
+  return {
+    period,
+
+    selectedDate,
+
+    ...formatReportRange(startDate, endDate),
+
+    unit: "mg/dl",
+
+    hasReadings: trend.length > 0,
+
+    trend,
+  };
+};
